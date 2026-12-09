@@ -3,7 +3,8 @@
   const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
   const MODEL = 'openai/gpt-oss-20b';
   const MAX_HISTORY = 20;
-  const PROMPT_URL = 'docs/chatbot-system-prompt-v2.json?v=2';
+  const assetPrefix = location.pathname.indexOf('/blog/') !== -1 ? '../' : '';
+  const PROMPT_URL = assetPrefix + 'docs/chatbot-system-prompt-v2.json?v=2';
   const WELCOME =
     "Hi there! 👋 I'm Bishal's AI assistant. How can I help you today?";
   const FAIL_TEXT =
@@ -285,7 +286,7 @@
   }
 
   function loadEnvFile() {
-    return fetch('.env')
+    return fetch(assetPrefix + '.env')
       .then(function (res) {
         if (!res.ok) return '';
         return res.text();
@@ -298,7 +299,7 @@
 
   bindSuggestions();
 
-  loadScript('config.local.js').then(function () {
+  loadScript(assetPrefix + 'config.local.js').then(function () {
     return loadEnvFile();
   })
     .then(function () {

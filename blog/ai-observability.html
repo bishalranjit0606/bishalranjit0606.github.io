@@ -37,7 +37,8 @@
   <link rel="icon" type="image/png" href="../images/devops.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="../style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=11" />
 </head>
 
 <body class="blog-post-page">
@@ -61,6 +62,52 @@
     </nav>
   </header>
 
+  <div class="blog-post-frame">
+    <nav class="sidebar">
+      <a href="../index.html#about" class="profile" aria-label="Go to home">
+        <img src="../images/logo.png" alt="Logo" class="profile-logo" />
+        <div class="profile-info">
+          <h2>Bishal Ranjitkar</h2>
+          <p>AWS Solutions Architect Associate <span class="certified-tag">Certified</span></p>
+        </div>
+      </a>
+
+      <a href="../index.html#about" class="nav-item" data-section="about" aria-label="About">
+        <i class="fa-solid fa-user icon"></i>About
+      </a>
+      <a href="../index.html#projects" class="nav-item" data-section="projects" aria-label="Projects">
+        <i class="fa-solid fa-laptop-code icon"></i>Projects
+      </a>
+      <a href="../index.html#certificates" class="nav-item" data-section="certificates" aria-label="Certificates">
+        <i class="fa-solid fa-trophy icon"></i>Certificates
+      </a>
+      <a href="../index.html#experience" class="nav-item" data-section="experience" aria-label="Experience">
+        <i class="fa-solid fa-briefcase icon"></i>Experience
+      </a>
+      <a href="../index.html#blog" class="nav-item active" data-section="blog" aria-label="Blog" aria-current="page">
+        <i class="fa-solid fa-pen-nib icon"></i>Blog
+      </a>
+      <a href="../index.html#teaching" class="nav-item" data-section="teaching" aria-label="Teaching">
+        <i class="fa-solid fa-chalkboard-user icon"></i>Teaching
+      </a>
+      <a href="../index.html#videos" class="nav-item" data-section="videos" aria-label="Videos">
+        <i class="fa-solid fa-video icon"></i>Videos
+      </a>
+      <a href="../index.html#contact" class="nav-item" data-section="contact" aria-label="Contact">
+        <i class="fa-solid fa-envelope icon"></i>Contact
+      </a>
+
+      <div class="nav-item" id="theme-toggle">
+        <i class="bi bi-moon-stars-fill icon"></i>
+        <span id="theme-text">Dark Mode</span>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to browse</p>
+      </div>
+    </nav>
+
+    <div class="blog-post-stage">
   <article class="blog-post-container">
     <p class="blog-post-meta">July 14, 2026 · LLM Engineering</p>
     <h1>AI Observability: Trace, Score, Flag, and Fix Bad Answers</h1>
@@ -317,17 +364,102 @@
     </div>
   </article>
 
+    <aside class="blog-post-rail" aria-label="More posts">
+      <section class="blog-rail-posts">
+        <h2 class="blog-rail-label">More posts</h2>
+        <article class="blog-card">
+          <div class="blog-date">December 9, 2026</div>
+          <h3 class="blog-title">n8n Before Python, LangChain, or LangGraph</h3>
+          <p class="blog-excerpt">Learn n8n before Python, LangChain, or LangGraph. Build a thing you already need. The code can wait.</p>
+          <a href="start-with-n8n.html" class="read-more">Read More →</a>
+        </article>
+        <article class="blog-card">
+          <div class="blog-date">September 22, 2026</div>
+          <h3 class="blog-title">Jev: An AI That Decides, Not Writes</h3>
+          <p class="blog-excerpt">Jev is TypeSafe AI's model for fast, structured decisions. Learn the three question types, the cost, and when to use code or GPT instead.</p>
+          <a href="what-is-jev.html" class="read-more">Read More →</a>
+        </article>
+        <article class="blog-card">
+          <div class="blog-date">July 24, 2026</div>
+          <h3 class="blog-title">How to Post to Facebook, LinkedIn and Instagram Using Buffer MCP</h3>
+          <p class="blog-excerpt">A practical guide to posting on Facebook, LinkedIn, and Instagram with Buffer MCP. Covers setup, JSON payloads, assets, common mistakes, and ready recipes.</p>
+          <a href="https://medium.com/@bishalranjit2002/how-to-post-to-facebook-linkedin-and-instagram-using-buffer-mcp-20411e897d4f" class="read-more" target="_blank" rel="noopener noreferrer">Read More →</a>
+        </article>
+      </section>
+    </aside>
+    </div>
+  </div>
+
+<div class="chat-window-wrapper">
+        <div class="chat-window">
+          <div class="chat-layout">
+            <div class="chat-header">
+              <div class="chat-heading">
+                <h1>Chat with Bishal's AI Assistant</h1>
+                <button type="button" class="chat-close-button" aria-label="Close chat">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <p>Ask me anything about my work!</p>
+            </div>
+            <div class="chat-body">
+              <div class="chat-messages-list"></div>
+              <div class="chat-suggestions">
+                <p class="chat-suggestions-label">Try a question</p>
+                <button type="button" class="chat-suggestion">Summarize this post</button>
+                <button type="button" class="chat-suggestion">What is the main point</button>
+                <button type="button" class="chat-suggestion">What do you do?</button>
+                <button type="button" class="chat-suggestion">What projects have you built?</button>
+              </div>
+            </div>
+            <div class="chat-footer">
+              <form class="chat-input-form" autocomplete="off">
+                <div class="chat-inputs">
+                  <textarea class="chat-input-text" rows="1" placeholder="Type your message..." aria-label="Chat message"></textarea>
+                  <div class="chat-inputs-controls">
+                    <button type="submit" class="chat-input-send-button" aria-label="Send">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="chat-window-toggle" aria-label="Chat here" aria-expanded="false">
+          <span class="chat-launcher-bot" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle class="bot-antenna-dot" cx="24" cy="5" r="3" fill="#ffffff" />
+              <path d="M24 8v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <rect x="8" y="14" width="32" height="27" rx="10" fill="currentColor" />
+              <circle class="bot-eye" cx="18" cy="26" r="2.7" fill="#241b45" />
+              <circle class="bot-eye bot-eye-late" cx="30" cy="26" r="2.7" fill="#241b45" />
+              <path d="M17.5 34c1.8 1.7 4 2.5 6.5 2.5s4.7-.8 6.5-2.5" stroke="#241b45" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="chat-launcher-say">Chat here</span>
+        </button>
+      </div>
+
+  <script src="../config.example.js"></script>
+  <script src="../chat.js?v=6"></script>
   <script>
     (function () {
-      const toggleBtn = document.getElementById("blog-theme-toggle");
-      const text = document.getElementById("blog-theme-text");
-      const icon = toggleBtn.querySelector("i");
+      const toggles = [
+        document.getElementById("blog-theme-toggle"),
+        document.getElementById("theme-toggle")
+      ].filter(Boolean);
 
       let theme = localStorage.getItem("theme") || "light";
 
-      function applyTheme(t) {
-        document.documentElement.setAttribute("data-theme", t);
-        localStorage.setItem("theme", t);
+      function paint(root, t) {
+        const icon = root.querySelector("i");
+        const text = root.querySelector("span");
+        if (!icon || !text) return;
         if (t === "dark") {
           icon.className = "bi bi-brightness-high-fill icon";
           text.textContent = "Light Mode";
@@ -337,11 +469,29 @@
         }
       }
 
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        localStorage.setItem("theme", t);
+        toggles.forEach(function (root) {
+          paint(root, t);
+        });
+      }
+
       applyTheme(theme);
 
-      toggleBtn.addEventListener("click", function () {
-        theme = theme === "dark" ? "light" : "dark";
-        applyTheme(theme);
+      toggles.forEach(function (root) {
+        root.addEventListener("click", function () {
+          theme = theme === "dark" ? "light" : "dark";
+          applyTheme(theme);
+        });
+      });
+
+      document.querySelectorAll(".blog-post-rail .blog-card").forEach(function (card) {
+        card.addEventListener("click", function (event) {
+          if (event.target.closest("a")) return;
+          const link = card.querySelector(".read-more");
+          if (link) link.click();
+        });
       });
     })();
   </script>

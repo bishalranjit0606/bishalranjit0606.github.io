@@ -327,6 +327,13 @@ const projectsData = [
 
 const blogsData = [
   {
+    date: "December 9, 2026",
+    title: "n8n Before Python, LangChain, or LangGraph",
+    excerpt: "Learn n8n before Python, LangChain, or LangGraph. Build a thing you already need. The code can wait.",
+    link: "blog/start-with-n8n.html",
+    local: true
+  },
+  {
     date: "September 22, 2026",
     title: "Jev: An AI That Decides, Not Writes",
     excerpt: "Jev is TypeSafe AI's model for fast, structured decisions. Learn the three question types, the cost, and when to use code or GPT instead.",

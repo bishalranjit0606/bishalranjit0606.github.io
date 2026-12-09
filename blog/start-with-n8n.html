@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n8n Before Python, LangChain, or LangGraph | Bishal Ranjitkar</title>
+  <meta name="description"
+    content="Learn n8n before Python, LangChain, or LangGraph. Build a thing you already need. Then learn the code." />
+  <link rel="canonical" href="https://bishalranjitkar.com.np/blog/start-with-n8n.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Bishal Ranjitkar" />
+  <meta property="og:title" content="n8n Before Python, LangChain, or LangGraph" />
+  <meta property="og:description"
+    content="Learn n8n first. Watch the data move. Then learn Python, LangChain, and LangGraph." />
+  <meta property="og:url" content="https://bishalranjitkar.com.np/blog/start-with-n8n.html" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="n8n Before Python, LangChain, or LangGraph" />
+  <meta name="twitter:description"
+    content="Learn n8n first. Watch the data move. Then learn Python, LangChain, and LangGraph." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../images/devops.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=11" />
+  <style>
+    .flow-road {
+      list-style: none;
+      margin: 8px 0 28px;
+      padding: 0;
+    }
+
+    .blog-post-body .flow-road {
+      margin-left: 0;
+    }
+
+    .flow-road li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      column-gap: 12px;
+      margin: 0;
+      padding: 0 0 16px;
+      position: relative;
+    }
+
+    .flow-road li::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      margin-top: 8px;
+      justify-self: center;
+      border-radius: 50%;
+      background: var(--highlight-color);
+      z-index: 1;
+    }
+
+    .flow-road li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: 22px;
+      bottom: 0;
+      width: 2px;
+      background: var(--border-color);
+    }
+
+    .flow-road strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .flow-road span {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .post-figure {
+      margin: 8px 0 28px;
+      padding: 18px 18px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--secondary-bg);
+    }
+
+    .post-figure figcaption {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    .figure-note {
+      margin: 12px 0 0;
+      font-size: 0.9rem;
+      color: var(--blog-body-text);
+    }
+
+    .scale-chart {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .scale-panel p {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blog-body-text);
+    }
+
+    .plot {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 168px;
+      padding: 0 4px;
+      border-bottom: 1px solid var(--border-color);
+      border-left: 1px solid var(--border-color);
+    }
+
+    .plot .col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .bar-wrap {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bar {
+      width: min(34px, 78%);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .bar.lie {
+      background: #d06a2b;
+    }
+
+    .bar.real {
+      background: var(--highlight-color);
+    }
+
+    .plot .col span {
+      display: block;
+      margin-top: 8px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      color: var(--blog-body-text);
+    }
+
+    .node-flow {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .blog-post-body .node-flow {
+      margin-left: 0;
+    }
+
+    .node-flow li {
+      position: relative;
+      margin: 0;
+      padding: 12px 12px 14px;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--highlight-color);
+      border-radius: 8px;
+      background: transparent;
+    }
+
+    .node-flow li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -18px;
+      width: 14px;
+      height: 2px;
+      background: var(--highlight-color);
+    }
+
+    .node-flow li:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: calc(50% - 3px);
+      right: -18px;
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid var(--highlight-color);
+    }
+
+    .node-flow strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-color);
+    }
+
+    .node-flow span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--blog-body-text);
+    }
+
+    .word-map {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .word-map div {
+      display: grid;
+      grid-template-columns: 92px 28px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .word-map dt,
+    .word-map dd {
+      margin: 0;
+    }
+
+    .word-map dt {
+      grid-column: 1;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    .word-map dd {
+      grid-column: 3;
+      color: var(--blog-body-text);
+    }
+
+    .word-map div::after {
+      content: "";
+      grid-column: 2;
+      grid-row: 1;
+      height: 2px;
+      align-self: center;
+      background: var(--highlight-color);
+    }
+
+    .split-flows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .split-flows h3 {
+      margin: 0 0 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blog-body-text);
+    }
+
+    .line-flow,
+    .fork-flow {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .blog-post-body .line-flow,
+    .blog-post-body .fork-flow {
+      margin-left: 0;
+    }
+
+    .line-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .line-flow li,
+    .fork-flow li {
+      margin: 0;
+      position: relative;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      text-align: center;
+      color: var(--text-color);
+      font-weight: 600;
+    }
+
+    .line-flow li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -16px;
+      width: 2px;
+      height: 16px;
+      background: var(--highlight-color);
+    }
+
+    .fork-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      color: var(--text-color);
+    }
+
+    .fork-svg rect {
+      fill: transparent;
+      stroke: var(--border-color);
+      stroke-width: 1.5;
+    }
+
+    .fork-svg line {
+      stroke: var(--highlight-color);
+      stroke-width: 2;
+    }
+
+    .fork-svg text {
+      fill: currentColor;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+
+    @media (max-width: 700px) {
+      .scale-chart,
+      .split-flows,
+      .node-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .node-flow {
+        gap: 16px;
+      }
+
+      .node-flow li:not(:last-child)::after {
+        top: auto;
+        right: auto;
+        left: 22px;
+        bottom: -16px;
+        width: 2px;
+        height: 16px;
+      }
+
+      .node-flow li:not(:last-child)::before {
+        top: auto;
+        right: auto;
+        left: 19px;
+        bottom: -16px;
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+        border-top: 6px solid var(--highlight-color);
+        border-bottom: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="blog-post-page">
+  <header class="blog-post-header">
+    <a href="../index.html" class="blog-post-brand" aria-label="Home">
+      <img src="../images/logo.png" alt="" class="blog-post-brand-logo" />
+      <div class="blog-post-brand-info">
+        <span class="blog-post-brand-name">Bishal Ranjitkar</span>
+        <p class="blog-post-brand-title">AWS Solutions Architect Associate <span class="certified-tag">Certified</span></p>
+      </div>
+    </a>
+    <nav class="blog-post-header-actions" aria-label="Blog navigation">
+      <a href="../index.html#blog" class="blog-post-back">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Back to Blog</span>
+      </a>
+      <button type="button" class="blog-post-theme-toggle" id="blog-theme-toggle" aria-label="Toggle theme">
+        <i class="bi bi-moon-stars-fill icon" aria-hidden="true"></i>
+        <span id="blog-theme-text">Dark Mode</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="blog-post-frame">
+    <nav class="sidebar">
+      <a href="../index.html#about" class="profile" aria-label="Go to home">
+        <img src="../images/logo.png" alt="Logo" class="profile-logo" />
+        <div class="profile-info">
+          <h2>Bishal Ranjitkar</h2>
+          <p>AWS Solutions Architect Associate <span class="certified-tag">Certified</span></p>
+        </div>
+      </a>
+
+      <a href="../index.html#about" class="nav-item" data-section="about" aria-label="About">
+        <i class="fa-solid fa-user icon"></i>About
+      </a>
+      <a href="../index.html#projects" class="nav-item" data-section="projects" aria-label="Projects">
+        <i class="fa-solid fa-laptop-code icon"></i>Projects
+      </a>
+      <a href="../index.html#certificates" class="nav-item" data-section="certificates" aria-label="Certificates">
+        <i class="fa-solid fa-trophy icon"></i>Certificates
+      </a>
+      <a href="../index.html#experience" class="nav-item" data-section="experience" aria-label="Experience">
+        <i class="fa-solid fa-briefcase icon"></i>Experience
+      </a>
+      <a href="../index.html#blog" class="nav-item active" data-section="blog" aria-label="Blog" aria-current="page">
+        <i class="fa-solid fa-pen-nib icon"></i>Blog
+      </a>
+      <a href="../index.html#teaching" class="nav-item" data-section="teaching" aria-label="Teaching">
+        <i class="fa-solid fa-chalkboard-user icon"></i>Teaching
+      </a>
+      <a href="../index.html#videos" class="nav-item" data-section="videos" aria-label="Videos">
+        <i class="fa-solid fa-video icon"></i>Videos
+      </a>
+      <a href="../index.html#contact" class="nav-item" data-section="contact" aria-label="Contact">
+        <i class="fa-solid fa-envelope icon"></i>Contact
+      </a>
+
+      <div class="nav-item" id="theme-toggle">
+        <i class="bi bi-moon-stars-fill icon"></i>
+        <span id="theme-text">Dark Mode</span>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to browse</p>
+      </div>
+    </nav>
+
+    <div class="blog-post-stage">
+  <article class="blog-post-container">
+    <p class="blog-post-meta">December 9, 2026 · AI Automation</p>
+    <h1>n8n Before Python, LangChain, or LangGraph</h1>
+
+    <p class="blog-post-lead">
+      Learn n8n first. Before Python. Before LangChain. Before LangGraph. Click the nodes. Watch the data move.
+      Build a thing you already need. The code can wait.
+    </p>
+
+    <nav class="blog-post-toc" aria-label="Table of contents">
+      <h2>In this article</h2>
+      <ul>
+        <li><a href="#first">Learn n8n first</a></li>
+        <li><a href="#see-it">You can see it</a></li>
+        <li><a href="#your-problem">Build a thing you already hate</a></li>
+        <li><a href="#what-you-learn">Stay until it feels normal</a></li>
+        <li><a href="#then-code">Then code is just n8n with typing</a></li>
+        <li><a href="#limits">Later it gets slow</a></li>
+        <li><a href="#hype">Ok but the internet is loud</a></li>
+        <li><a href="#roadmap">The path I would use</a></li>
+        <li><a href="#summary">Final summary</a></li>
+      </ul>
+    </nav>
+
+    <div class="blog-post-body">
+      <h2 id="first">Learn n8n first</h2>
+      <p>
+        Ok so this is the whole post. If you want to learn AI automation, start with n8n. Not with a long video
+        that says learn this stack or stay behind.
+      </p>
+      <p>
+        n8n is boxes you connect. You hit run. You see the data hop. That picture is the lesson. A Python file on
+        day one does nothing for my brain. I need to click something.
+      </p>
+
+      <h2 id="see-it">You can see it</h2>
+      <p>
+        You connect a trigger, a check, one AI step, and a send. Then you watch it. Uff, that is so much clearer
+        than reading names of tools all day.
+      </p>
+      <figure class="post-figure">
+        <figcaption>Data hops. That is the whole lesson.</figcaption>
+        <ol class="node-flow">
+          <li><strong>Trigger</strong><span>a time, a form, a webhook</span></li>
+          <li><strong>Check</strong><span>yes or no</span></li>
+          <li><strong>AI</strong><span>one prompt</span></li>
+          <li><strong>Send</strong><span>mail, sheet, or chat</span></li>
+        </ol>
+      </figure>
+      <p>
+        That picture beats saving videos for later. You are building. You are not collecting words.
+      </p>
+
+      <h2 id="your-problem">Build a thing you already hate</h2>
+      <p>
+        Do not build a random project because a video said portfolio idea. Look at your own day. Find the annoying
+        job you already do by hand.
+      </p>
+      <p>
+        Job hunting is the obvious one. You open 10 or 20 sites like it is a second job. Automate that. Use it
+        yourself. Put it on the resume after.
+      </p>
+      <p>
+        I did this. I built a
+        <a href="https://medium.com/@bishalranjit2002/building-a-100-free-ai-job-hunter-with-n8n-groq-and-jina-ai-69a762089349"
+          target="_blank" rel="noopener noreferrer">free AI job hunter with n8n</a>.
+        It was for me first.
+      </p>
+      <p>
+        Or build a chatbot in n8n and stick it on your site. People can poke it. You can point at every node. That
+        is better than cloning a tutorial and calling it a product.
+      </p>
+
+      <h2 id="what-you-learn">Stay until it feels normal</h2>
+      <p>Stay until n8n feels easy. These are the nodes that matter:</p>
+      <ul>
+        <li>API calls</li>
+        <li>webhooks</li>
+        <li>human in the loop</li>
+        <li>system prompts</li>
+        <li>chains, conditions, and loops</li>
+        <li>MCP and RAG, while you can still see the line</li>
+      </ul>
+      <p>
+        Same ideas as the code. You can see them. That is the point.
+      </p>
+
+      <h2 id="then-code">Then code is just n8n with typing</h2>
+      <p>
+        After n8n, learn LangChain, then LangGraph, then LangSmith. Google ADK is another code kit. Same shelf as
+        LangGraph. Later.
+      </p>
+      <p>
+        Once n8n feels normal, those words get small. You go, oh. I did this in n8n. It was basic. Now I am just
+        typing that same flow.
+      </p>
+      <figure class="post-figure">
+        <figcaption>The code word, and the n8n thing you already did.</figcaption>
+        <dl class="word-map">
+          <div><dt>Chain</dt><dd>Nodes in a line</dd></div>
+          <div><dt>Trace</dt><dd>You open the run and see each step</dd></div>
+          <div><dt>State</dt><dd>The data you pass forward</dd></div>
+          <div><dt>Edge</dt><dd>The wire between two nodes</dd></div>
+          <div><dt>Session</dt><dd>One chat that remembers</dd></div>
+        </dl>
+      </figure>
+
+      <h2 id="limits">Later it gets slow</h2>
+      <p>
+        I am not saying n8n is magic. It is slower than code. It has fewer tricks. You do not get easy steps that
+        run at the same time, the way LangChain does with <code>RunnableParallel</code>.
+      </p>
+      <figure class="post-figure">
+        <figcaption>One waits in a line. The other splits the work, then joins.</figcaption>
+        <div class="split-flows">
+          <div>
+            <h3>n8n, one after another</h3>
+            <ol class="line-flow">
+              <li>Read jobs</li>
+              <li>Write the summary</li>
+              <li>Send it</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Code, side by side</h3>
+            <svg class="fork-svg" viewBox="0 0 320 168" role="img" aria-label="Read jobs and write the summary run at the same time, then both go to send.">
+              <line x1="80" y1="52" x2="80" y2="78" />
+              <line x1="240" y1="52" x2="240" y2="78" />
+              <line x1="80" y1="78" x2="240" y2="78" />
+              <line x1="160" y1="78" x2="160" y2="104" />
+              <rect x="8" y="8" width="144" height="44" rx="8" />
+              <rect x="168" y="8" width="144" height="44" rx="8" />
+              <rect x="48" y="104" width="224" height="44" rx="8" />
+              <text x="80" y="35" text-anchor="middle">Read jobs</text>
+              <text x="240" y="35" text-anchor="middle">Write the summary</text>
+              <text x="160" y="131" text-anchor="middle">Send both</text>
+            </svg>
+          </div>
+        </div>
+      </figure>
+      <p>
+        The flow gets long. The wait gets long. You ignore it at the start. You get mad later, when you try to make
+        it fast. That is when code wins.
+      </p>
+      <p>
+        For the start, n8n is still the best door. The speed pain is for future you. Let future you deal with it.
+      </p>
+      <p>
+        Think of n8n like Windows. It is how you fall in love with the computer. LangChain and LangGraph are closer
+        to Linux. Faster. More control. Most people are not engineers on day one. Do not yell at them for using the
+        easy door.
+      </p>
+      <p>
+        Canva did this to design. Some people got loud. Canva is not real design, they said. It was faster. It was
+        easier. Photoshop still wins the hard job. Canva still did a pile of normal design work. Then AI pictures
+        showed up, and a tea shop by the road started posting graphics. People joked. The easy tool still changed
+        the job.
+      </p>
+      <p>
+        n8n is that for AI automation. Get good on the canvas. Then jump to Python.
+      </p>
+
+      <h2 id="hype">Ok but the internet is loud</h2>
+      <p>
+        Uff. This is why people skip all of the above.
+      </p>
+      <p>
+        Every week something is the best thing ever. Next week it is dead, because a new name showed up. Bla bla.
+        The thumbnail says everything changed. The product moved a little.
+      </p>
+      <p>
+        Claude is a strong model. That is the whole story. I can do the same kind of work in Cursor. I can do it in
+        Antigravity. None of these models are wild. The gap is small. A new model is a bit better than the last
+        one. People talk like a new brain landed.
+      </p>
+      <p>
+        It is the Apple camera chart. The real jump is from 1 to 2. The slide shows 1, then 1.11, then 1.99, then
+        2. The bars are drawn like each tiny step was a new planet. AI launches feel the same.
+      </p>
+      <figure class="post-figure">
+        <figcaption>Same four scores. Left axis starts at 1. Right axis starts at 0.</figcaption>
+        <div class="scale-chart">
+          <div class="scale-panel">
+            <p>The launch slide</p>
+            <div class="plot" role="img" aria-label="Zoomed chart. 1.00 is a stub, 1.11 is short, 1.99 and 2.00 fill the chart.">
+              <div class="col"><div class="bar-wrap"><div class="bar lie" style="height: 6%"></div></div><span>1.00</span></div>
+              <div class="col"><div class="bar-wrap"><div class="bar lie" style="height: 14%"></div></div><span>1.11</span></div>
+              <div class="col"><div class="bar-wrap"><div class="bar lie" style="height: 96%"></div></div><span>1.99</span></div>
+              <div class="col"><div class="bar-wrap"><div class="bar lie" style="height: 100%"></div></div><span>2.00</span></div>
+            </div>
+          </div>
+          <div class="scale-panel">
+            <p>Honest scale</p>
+            <div class="plot" role="img" aria-label="Honest chart from zero. 1.00 is half, 1.11 is a bit more, 1.99 and 2.00 are about the same full height.">
+              <div class="col"><div class="bar-wrap"><div class="bar real" style="height: 50%"></div></div><span>1.00</span></div>
+              <div class="col"><div class="bar-wrap"><div class="bar real" style="height: 56%"></div></div><span>1.11</span></div>
+              <div class="col"><div class="bar-wrap"><div class="bar real" style="height: 99%"></div></div><span>1.99</span></div>
+              <div class="col"><div class="bar-wrap"><div class="bar real" style="height: 100%"></div></div><span>2.00</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="figure-note">2 is just twice 1. The left chart hides that by cutting off the bottom.</p>
+      </figure>
+      <p>
+        You do not have to follow every trend. And please do not follow the YouTuber who kills a tool every time a
+        new one ships. They want views. I learned that the hard way. Learn n8n first. Do not let the noise pick
+        your first tool.
+      </p>
+
+      <h2 id="roadmap">The path I would use</h2>
+      <p>This is my path. Ignore the video that changes every Thursday.</p>
+      <ol class="flow-road">
+        <li>
+          <div>
+            <strong>1. n8n</strong>
+            <span>Important nodes, API, webhook, MCP, and RAG. Get close to good here.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>2. Python basics</strong>
+            <span>Enough to read a script and change it.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>3. LangChain</strong>
+            <span>The same chains, now in code.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>4. LangGraph</strong>
+            <span>State and edges. You already saw both in n8n.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>5. LangSmith</strong>
+            <span>Traces. You open a run and see each step.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>6. FastAPI</strong>
+            <span>Put the agent on the web.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>7. MCP in code</strong>
+            <span>You met MCP in n8n. Now you build it yourself.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>8. LLM evals</strong>
+            <span>Score real answers. Fix what fails.</span>
+          </div>
+        </li>
+      </ol>
+      <p>
+        Google ADK can sit next to LangGraph if you want that kit. Learn it after n8n.
+      </p>
+      <p>This is what I think. It is still your choice. Just do not let a view count pick your tools.</p>
+
+      <section class="blog-post-summary" id="summary">
+        <h2>Final summary</h2>
+        <ul>
+          <li>Learn n8n first. Before Python, LangChain, LangGraph, and LangSmith.</li>
+          <li>Build a workflow for a problem you already have.</li>
+          <li>Then Python, LangChain, LangGraph, LangSmith, FastAPI, MCP in code, and LLM evals.</li>
+          <li>n8n gets slow later. Code is faster then. Learn the picture first.</li>
+          <li>The internet is loud. A new model is a small step. Do not let a YouTuber pick your first tool.</li>
+        </ul>
+      </section>
+
+      <div class="blog-post-footer-nav">
+        <a href="../index.html#blog"><i class="fa-solid fa-arrow-left"></i> Back to all blog posts</a>
+      </div>
+    </div>
+  </article>
+
+    <aside class="blog-post-rail" aria-label="More posts">
+      <section class="blog-rail-posts">
+        <h2 class="blog-rail-label">More posts</h2>
+        <article class="blog-card">
+          <div class="blog-date">September 22, 2026</div>
+          <h3 class="blog-title">Jev: An AI That Decides, Not Writes</h3>
+          <p class="blog-excerpt">Jev is TypeSafe AI's model for fast, structured decisions. Learn the three question types, the cost, and when to use code or GPT instead.</p>
+          <a href="what-is-jev.html" class="read-more">Read More →</a>
+        </article>
+        <article class="blog-card">
+          <div class="blog-date">July 24, 2026</div>
+          <h3 class="blog-title">How to Post to Facebook, LinkedIn and Instagram Using Buffer MCP</h3>
+          <p class="blog-excerpt">A practical guide to posting on Facebook, LinkedIn, and Instagram with Buffer MCP. Covers setup, JSON payloads, assets, common mistakes, and ready recipes.</p>
+          <a href="https://medium.com/@bishalranjit2002/how-to-post-to-facebook-linkedin-and-instagram-using-buffer-mcp-20411e897d4f" class="read-more" target="_blank" rel="noopener noreferrer">Read More →</a>
+        </article>
+        <article class="blog-card">
+          <div class="blog-date">July 14, 2026</div>
+          <h3 class="blog-title">AI Observability: Trace, Score, Flag, and Fix Bad Answers</h3>
+          <p class="blog-excerpt">AI apps can fail even when servers look healthy. Learn traces, spans, RAG context, quality scores, bad answer flags, and the Trace → Score → Flag → Fix loop.</p>
+          <a href="ai-observability.html" class="read-more">Read More →</a>
+        </article>
+      </section>
+    </aside>
+    </div>
+  </div>
+
+<div class="chat-window-wrapper">
+        <div class="chat-window">
+          <div class="chat-layout">
+            <div class="chat-header">
+              <div class="chat-heading">
+                <h1>Chat with Bishal's AI Assistant</h1>
+                <button type="button" class="chat-close-button" aria-label="Close chat">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <p>Ask me anything about my work!</p>
+            </div>
+            <div class="chat-body">
+              <div class="chat-messages-list"></div>
+              <div class="chat-suggestions">
+                <p class="chat-suggestions-label">Try a question</p>
+                <button type="button" class="chat-suggestion">Summarize this post</button>
+                <button type="button" class="chat-suggestion">What is the main point</button>
+                <button type="button" class="chat-suggestion">What do you do?</button>
+                <button type="button" class="chat-suggestion">What projects have you built?</button>
+              </div>
+            </div>
+            <div class="chat-footer">
+              <form class="chat-input-form" autocomplete="off">
+                <div class="chat-inputs">
+                  <textarea class="chat-input-text" rows="1" placeholder="Type your message..." aria-label="Chat message"></textarea>
+                  <div class="chat-inputs-controls">
+                    <button type="submit" class="chat-input-send-button" aria-label="Send">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="chat-window-toggle" aria-label="Chat here" aria-expanded="false">
+          <span class="chat-launcher-bot" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle class="bot-antenna-dot" cx="24" cy="5" r="3" fill="#ffffff" />
+              <path d="M24 8v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <rect x="8" y="14" width="32" height="27" rx="10" fill="currentColor" />
+              <circle class="bot-eye" cx="18" cy="26" r="2.7" fill="#241b45" />
+              <circle class="bot-eye bot-eye-late" cx="30" cy="26" r="2.7" fill="#241b45" />
+              <path d="M17.5 34c1.8 1.7 4 2.5 6.5 2.5s4.7-.8 6.5-2.5" stroke="#241b45" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="chat-launcher-say">Chat here</span>
+        </button>
+      </div>
+
+  <script src="../config.example.js"></script>
+  <script src="../chat.js?v=6"></script>
+  <script>
+    (function () {
+      const toggles = [
+        document.getElementById("blog-theme-toggle"),
+        document.getElementById("theme-toggle")
+      ].filter(Boolean);
+
+      let theme = localStorage.getItem("theme") || "light";
+
+      function paint(root, t) {
+        const icon = root.querySelector("i");
+        const text = root.querySelector("span");
+        if (!icon || !text) return;
+        if (t === "dark") {
+          icon.className = "bi bi-brightness-high-fill icon";
+          text.textContent = "Light Mode";
+        } else {
+          icon.className = "bi bi-moon-stars-fill icon";
+          text.textContent = "Dark Mode";
+        }
+      }
+
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        localStorage.setItem("theme", t);
+        toggles.forEach(function (root) {
+          paint(root, t);
+        });
+      }
+
+      applyTheme(theme);
+
+      toggles.forEach(function (root) {
+        root.addEventListener("click", function () {
+          theme = theme === "dark" ? "light" : "dark";
+          applyTheme(theme);
+        });
+      });
+
+      document.querySelectorAll(".blog-post-rail .blog-card").forEach(function (card) {
+        card.addEventListener("click", function (event) {
+          if (event.target.closest("a")) return;
+          const link = card.querySelector(".read-more");
+          if (link) link.click();
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

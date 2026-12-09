@@ -2553,6 +2553,11 @@ a.profile:focus-visible {
   letter-spacing: -0.01em;
 }
 
+.blog-post-body h2[id],
+.blog-post-summary {
+  scroll-margin-top: 100px;
+}
+
 .blog-post-body h2:first-child {
   margin-top: 0;
 }
@@ -2751,6 +2756,11 @@ a.profile:focus-visible {
     padding: 12px 16px;
   }
 
+  .blog-post-body h2[id],
+  .blog-post-summary {
+    scroll-margin-top: 150px;
+  }
+
   .blog-post-brand {
     flex: 1;
     min-width: 0;
@@ -2819,5 +2829,99 @@ a.profile:focus-visible {
   .blog-post-theme-toggle:hover,
   .blog-post-footer-nav a:hover {
     transform: none;
+  }
+}
+
+/* Desktop blog: home sidebar, article, right rail. Hidden at 1024px and below. */
+.blog-post-page .sidebar,
+.blog-post-page .blog-post-rail {
+  display: none;
+}
+
+.blog-post-page a.nav-item {
+  text-decoration: none;
+  color: var(--secondary-text);
+}
+
+.blog-post-page a.nav-item:hover,
+.blog-post-page a.nav-item.active {
+  color: var(--text-color);
+}
+
+@media (min-width: 1025px) {
+  .blog-post-page .blog-post-header {
+    display: none;
+  }
+
+  .blog-post-page .blog-post-frame {
+    margin-left: 270px;
+  }
+
+  .blog-post-page .sidebar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 270px;
+    height: 100vh;
+    z-index: 30;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .blog-post-page .blog-post-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) minmax(280px, 400px);
+    justify-content: center;
+    align-items: start;
+    column-gap: 28px;
+    padding: 0 20px 0 8px;
+  }
+
+  .blog-post-page .blog-post-stage .blog-post-container {
+    width: 100%;
+    max-width: 720px;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .blog-post-page .blog-post-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    width: 100%;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 20px 0 16px;
+  }
+
+  .blog-rail-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .blog-rail-label {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--secondary-text);
+  }
+
+  .blog-post-page .blog-rail-posts .blog-card {
+    height: auto;
+    padding: 20px;
+  }
+
+  .blog-post-page .blog-rail-posts .blog-card:focus-within {
+    outline: 2px solid var(--highlight-color);
+    outline-offset: 2px;
   }
 }
