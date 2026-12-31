@@ -155,6 +155,8 @@ const projectsData = [
     link: "https://recruitnepal.com/",
     image: "images/recruitnepal.png",
     title: "Recruit Nepal Automation",
+    tag: "Company project",
+    company: "Recruit Nepal",
     description: "n8n automations for Recruit Nepal. HootBot chats for candidates and employers use live jobs only. Vacancy posts go to Facebook, LinkedIn, and Instagram. A Gmail bot saves resumes and replies with real openings.",
     tech: ["n8n", "Azure OpenAI", "LangChain"],
     buttons: [
@@ -455,6 +457,14 @@ const blogsData = [
 
 const teachingData = [
   {
+    date: "Jan 5, 2027",
+    title: "AI Automation in Practice: n8n, AI Agents & Workflow Automation",
+    tag: "Live class",
+    excerpt: "One week Recruit Nepal class. Learn n8n, AI agents, and workflow automation to solve real business problems.",
+    link: "https://recruitnepal.com/trainings/ai-automation-in-practice-n8n-ai-agents-workflow-automation",
+    external: true
+  },
+  {
     date: "March 2026",
     title: "100 Days of Machine Learning",
     excerpt: "Step-by-step ML life cycle course — from basics to production. Daily lessons covering supervised/unsupervised learning, batch vs online, overfitting, and real-world applications.",
@@ -489,11 +499,25 @@ const videosData = [
 
 const experienceData = [
   {
+    title: "AI Automation Engineer & Trainer",
+    company: "Recruit Nepal",
+    link: "https://recruitnepal.com/",
+    type: "Full-time",
+    duration: "Jan 2027 to Present",
+    description: [
+      "Architect and scale production AI systems, bringing generative AI, LLMs, RAG, and agentic AI into intelligent automation solutions.",
+      "Optimize AI systems for cost efficiency and low latency, balancing performance with reliability and scalability across production deployments.",
+      "Develop intelligent automation solutions and enterprise AI integrations, supporting Recruit Nepal's software development, including backend and database work.",
+      "Design and deliver practical training in AI engineering, AI agents, n8n, MCP, and workflow automation for new interns and aspiring professionals.",
+      "Develop technical training curricula and mentor new interns, supporting project management by guiding team members on tasks, methods, and changes."
+    ]
+  },
+  {
     title: "Associate AI Automation Engineer",
     company: "Recruit Nepal",
     link: "https://recruitnepal.com/",
     type: "Full-time",
-    duration: "Jan 2026 to Present",
+    duration: "Jan 2026 to Dec 2026",
     description: [
       "Optimizing production AI automation workflows for cost and token efficiency. This cuts API spend and latency while keeping accuracy across multi-agent recruitment systems.",
       "Hardening workflow security with input validation, access controls, and threat-aware guardrails to protect AI pipelines from prompt injection and unauthorized data exposure.",
@@ -937,6 +961,11 @@ function renderProjects() {
       </a>
     `).join('');
 
+    const tagHtml = project.tag ? `<span class="project-tag">${project.tag}</span>` : '';
+    const companyHtml = project.company
+      ? `<div class="project-company">${project.company} ${tagHtml}</div>`
+      : (project.tag ? `<div class="project-company">${tagHtml}</div>` : '');
+
     card.innerHTML = `
       <a href="${project.link}" target="_blank" rel="noopener noreferrer">
         <div class="project-image">
@@ -945,6 +974,7 @@ function renderProjects() {
       </a>
       <div class="project-content">
         <h3 class="project-title">${project.title}</h3>
+        ${companyHtml}
         <p class="project-description">${project.description}</p>
         <div class="project-tech">${techTags}</div>
         <div class="project-buttons">${buttonsHtml}</div>
@@ -1021,11 +1051,14 @@ function renderTeaching() {
     const card = document.createElement('article');
     card.className = 'blog-card';
 
+    const tagHtml = item.tag ? `<span class="project-tag">${item.tag}</span>` : '';
+    const linkAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+
     card.innerHTML = `
       <div class="blog-date">${item.date}</div>
-      <h3 class="blog-title">${item.title}</h3>
+      <h3 class="blog-title">${item.title} ${tagHtml}</h3>
       <p class="blog-excerpt">${item.excerpt}</p>
-      <a href="${item.link}" class="read-more">Start Learning →</a>
+      <a href="${item.link}" class="read-more"${linkAttrs}>Start Learning →</a>
     `;
 
     card.addEventListener("mouseenter", function () {
@@ -1041,7 +1074,12 @@ function renderTeaching() {
       const ctaLink = this.querySelector(".read-more");
       if (ctaLink && ctaLink.getAttribute("href") !== "#") {
         if (e.target.tagName.toLowerCase() !== "a") {
-          window.location.href = ctaLink.getAttribute("href");
+          const href = ctaLink.getAttribute("href");
+          if (item.external) {
+            window.open(href, "_blank");
+          } else {
+            window.location.href = href;
+          }
         }
       }
     });
@@ -1059,7 +1097,8 @@ function renderExperience() {
 
   experienceData.forEach((exp, index) => {
     const item = document.createElement('div');
-    item.className = 'timeline-item';
+    const openByDefault = index === 0;
+    item.className = openByDefault ? 'timeline-item expanded' : 'timeline-item';
     item.setAttribute('data-index', index);
 
     // Handle both string and array descriptions
@@ -1089,7 +1128,7 @@ function renderExperience() {
 
     // Add accessibility attributes
     item.setAttribute('role', 'button');
-    item.setAttribute('aria-expanded', 'false');
+    item.setAttribute('aria-expanded', openByDefault ? 'true' : 'false');
     item.setAttribute('tabindex', '0');
     item.style.cursor = 'pointer';
 

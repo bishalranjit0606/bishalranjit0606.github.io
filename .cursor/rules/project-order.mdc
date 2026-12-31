@@ -1,0 +1,24 @@
+---
+description: How to order projects in projectsData
+globs: script.js
+alwaysApply: false
+---
+
+# Project Order
+
+Recruit Nepal Automation is always the first project.
+AWS Solutions Architect Associate is always the first certificate.
+Keep the same rule for this company project.
+
+## Rules
+
+1. Recruit Nepal Automation stays first in `projectsData`.
+2. Do not move it below other projects.
+3. Do not reorder the other projects unless that is needed to keep Recruit Nepal Automation first.
+4. Keep the live link to https://recruitnepal.com/.
+5. This card is a company project. Do not add certificate fields, a validation number, or a CERTIFIED tag.
+
+## When adding a new project
+
+- Add the new project after Recruit Nepal Automation.
+- If a later edit moves Recruit Nepal Automation down, put it back in the first slot.

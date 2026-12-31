@@ -1,0 +1,23 @@
+---
+description: How to order teaching cards in teachingData
+globs: script.js
+alwaysApply: false
+---
+
+# Teaching Order
+
+The real class taught to actual students stays first in `teachingData`.
+Later self-made guides stay after it.
+
+## Rules
+
+1. The live student class stays first.
+2. Self-made guides such as 100 Days of Machine Learning and Learn Claude Code stay after that class.
+3. Do not put a self-made guide above the real class.
+4. Use only facts from the class page. Do not invent a date, student count, or price.
+5. Keep the class link pointing to the real training page.
+
+## When adding a new teaching item
+
+- If it is a real class taught to students, put it first and move the old class only if the new one is the current live class.
+- If it is a self-made guide, add it after the real class.
